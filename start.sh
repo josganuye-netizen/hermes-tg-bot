@@ -1,0 +1,11 @@
+#!/bin/sh
+mkdir -p /app/.hermes
+
+cat << EOT > /app/.hermes/.env
+TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+TELEGRAM_ALLOWED_USERS=${TELEGRAM_ALLOWED_USERS}
+OPENAI_API_KEY=${OPENAI_API_KEY}
+OPENAI_BASE_URL=${OPENAI_BASE_URL}
+EOT
+
+exec hermes gateway
