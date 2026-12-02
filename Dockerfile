@@ -5,13 +5,17 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HERMES_HOME=/app/.hermes
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git curl ca-certificates \
+    git curl ca-certificates build-essential \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 RUN git clone --depth 1 https://github.com/NousResearch/hermes-agent.git /app/hermes-agent \
-    && pip install --no-cache-dir -e /app/hermes-agent
+    && cd /app/hermes-agent \
+    && pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi \
+    && pip install --no-cache-dir "ruamel.yaml" "python-telegram-bot" "pyyaml" "requests" "httpx" "openai" \
+    && pip install --no-cache-dir -e ".[all]" || pip install --no-cache-dir -e .
 
 COPY start.sh /app/start.sh
 RUN chmod +x /app/start.sh
