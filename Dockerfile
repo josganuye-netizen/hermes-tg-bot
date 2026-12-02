@@ -14,8 +14,10 @@ RUN git clone --depth 1 https://github.com/NousResearch/hermes-agent.git /app/he
     && cd /app/hermes-agent \
     && pip install --no-cache-dir --upgrade pip setuptools wheel \
     && if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi \
-    && pip install --no-cache-dir "ruamel.yaml" "python-telegram-bot" "pyyaml" "requests" "httpx" "openai" \
-    && pip install --no-cache-dir -e ".[all]" || pip install --no-cache-dir -e .
+    && pip install --no-cache-dir \
+       ruamel.yaml python-dotenv python-telegram-bot pyyaml requests httpx aiohttp \
+       openai anthropic litellm tiktoken pydantic rich prompt_toolkit click typer tenacity \
+    && pip install --no-cache-dir --no-deps -e .
 
 COPY start.sh /app/start.sh
 RUN chmod +x /app/start.sh
