@@ -17,7 +17,7 @@ RUN git clone --depth 1 https://github.com/NousResearch/hermes-agent.git /app/he
     && pip install --no-cache-dir \
        ruamel.yaml python-dotenv python-telegram-bot pyyaml requests httpx aiohttp \
        openai anthropic litellm tiktoken pydantic rich prompt_toolkit click typer tenacity \
-       uvicorn fastapi starlette psutil \
+       uvicorn fastapi starlette psutil snowballstemmer rank_bm25 numpy \
     && pip install --no-cache-dir -e .
 
 COPY start.sh /app/start.sh
