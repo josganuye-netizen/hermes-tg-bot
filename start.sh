@@ -1,11 +1,14 @@
-#!/bin/sh
+#!/usr/bin/env bash
+set -e
+
 mkdir -p /app/.hermes
 
-cat << EOT > /app/.hermes/.env
-TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
-TELEGRAM_ALLOWED_USERS=${TELEGRAM_ALLOWED_USERS}
-OPENAI_API_KEY=${OPENAI_API_KEY}
-OPENAI_BASE_URL=${OPENAI_BASE_URL}
-EOT
+cat << YAML > /app/.hermes/config.yaml
+model:
+  default: "qwen3.8-27b-uncensored:free"
+  provider: "custom"
+  base_url: "${OPENAI_BASE_URL}"
+  api_key: "${OPENAI_API_KEY}"
+YAML
 
 exec hermes gateway
