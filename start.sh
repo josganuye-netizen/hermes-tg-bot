@@ -20,6 +20,10 @@ platforms:
   telegram:
     enabled: true
     token: "${TELEGRAM_BOT_TOKEN}"
+  discord:
+    enabled: false
+  slack:
+    enabled: false
 YAML
 
 cat << 'MEM' > /app/.hermes/memories/USER.md
@@ -29,5 +33,4 @@ cat << 'MEM' > /app/.hermes/memories/USER.md
 MEM
 
 python3 -m http.server "${APP_PORT}" >/dev/null 2>&1 &
-
 exec hermes gateway
