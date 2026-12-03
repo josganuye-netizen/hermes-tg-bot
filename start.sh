@@ -8,11 +8,7 @@ export OPENAI_API_KEY="$(echo -n "${OPENAI_API_KEY}" | tr -d '[:space:]')"
 export OPENAI_BASE_URL="$(echo -n "${OPENAI_BASE_URL}" | tr -d '[:space:]')"
 export TELEGRAM_ALLOWED_USERS="$(echo -n "${TELEGRAM_ALLOWED_USERS}" | tr -d '[:space:]')"
 MODEL_ID="$(echo -n "${LLM_MODEL:-z-ai-glm-5.3-flash:free}" | tr -d '[:space:]')"
-
-HERMES_PY="$(head -n 1 "$(which hermes)" | sed 's/^#!//')"
-echo "DEBUG: Python Hermes = ${HERMES_PY} | Panjang Token = ${#TELEGRAM_BOT_TOKEN}"
-
-"${HERMES_PY}" -c "import telegram" 2>/dev/null || "${HERMES_PY}" -m pip install --no-cache-dir "python-telegram-bot>=21.0"
+APP_PORT="${PORT:-8080}"
 
 cat << YAML > /app/.hermes/config.yaml
 model:
@@ -31,5 +27,7 @@ cat << 'MEM' > /app/.hermes/memories/USER.md
 - Bahasa wajib: Selalu gunakan bahasa Indonesia yang santai, ramah, dan langsung ke intinya tanpa basa-basi panjang.
 - Format teknis: Jika memberikan perintah terminal atau kode, langsung berikan contoh yang siap pakai.
 MEM
+
+python3 -m http.server "${APP_PORT}" >/dev/null 2>&1 &
 
 exec hermes gateway
